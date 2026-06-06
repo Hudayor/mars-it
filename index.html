@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .heading{
+            color: red;
+            background-color: black;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+
+    <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MARS IT School — Kirish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a2a5e;
+      --orange: #e8521a;
+      --orange-light: #f0845a;
+      --bg: #f0f2f7;
+      --card: #ffffff;
+      --input-bg: #f5f6fa;
+      --input-border: #e2e4ec;
+      --text: #1a2a5e;
+      --muted: #9aa0b4;
+      --shadow: 0 20px 60px rgba(26,42,94,0.12);
+      --radius: 18px;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: #fff;
+      border-bottom: 1.5px solid #e8eaf0;
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 4px; }
+    .nav-logo .logo-text {
+      font-size: 26px; font-weight: 900; color: var(--navy); letter-spacing: -1px;
+    }
+    .nav-logo .dot { color: var(--orange); font-size: 32px; line-height: 1; }
+    .nav-logo small { font-size: 10px; color: var(--muted); font-weight: 600; display: block; margin-top: -4px; }
+    .nav-lang {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 700; color: var(--navy); font-size: 15px; cursor: pointer;
+      padding: 6px 14px; border-radius: 30px; transition: background .2s;
+    }
+    .nav-lang:hover { background: var(--bg); }
+    .globe-icon { font-size: 22px; }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 40px 44px 44px;
+      width: 100%;
+      max-width: 480px;
+      animation: fadeUp .45s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .card-logo .logo-text { font-size: 22px; font-weight: 900; color: var(--navy); letter-spacing: -1px; }
+    .card-logo .dot { color: var(--orange); }
+    .card-logo small { font-size: 9px; color: var(--muted); font-weight: 600; }
+    .offerta-link {
+      display: flex; align-items: center; gap: 6px;
+      color: var(--orange); font-weight: 800; font-size: 15px;
+      text-decoration: none; transition: opacity .2s;
+    }
+    .offerta-link:hover { opacity: .75; }
+    .offerta-link .arrow { font-size: 18px; }
+
+    h1 {
+      font-size: 26px; font-weight: 900; color: var(--navy);
+      text-align: center; margin-bottom: 28px; letter-spacing: -.5px;
+    }
+
+    /* ── TAB ── */
+    .tab-row {
+      display: flex;
+      background: var(--input-bg);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 22px;
+      gap: 4px;
+    }
+    .tab {
+      flex: 1; padding: 10px 0; border: none; background: transparent;
+      font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700;
+      color: var(--muted); border-radius: 9px; cursor: pointer; transition: all .22s;
+    }
+    .tab.active {
+      background: #fff; color: var(--navy);
+      box-shadow: 0 2px 10px rgba(26,42,94,.10);
+    }
+
+    /* ── INPUTS ── */
+    .input-group { position: relative; margin-bottom: 14px; }
+    .input-group input {
+      width: 100%; padding: 15px 18px; border: 2px solid var(--input-border);
+      border-radius: 12px; background: var(--input-bg);
+      font-family: 'Nunito', sans-serif; font-size: 15px; color: var(--navy);
+      outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    .input-group input::placeholder { color: var(--muted); }
+    .input-group input:focus {
+      border-color: var(--orange); background: #fff;
+      box-shadow: 0 0 0 4px rgba(232,82,26,.09);
+    }
+    .toggle-pw {
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; color: var(--muted);
+      font-size: 20px; display: flex; align-items: center;
+    }
+
+    /* ── QR LINK ── */
+    .qr-link {
+      text-align: center; margin: 8px 0 22px;
+      color: var(--muted); font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: color .2s;
+    }
+    .qr-link:hover { color: var(--orange); }
+
+    /* ── BUTTON ── */
+    .btn-submit {
+      width: 100%; padding: 15px;
+      background: linear-gradient(135deg, var(--orange-light), var(--orange));
+      border: none; border-radius: 12px; cursor: pointer;
+      font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 800;
+      color: #fff; letter-spacing: .3px;
+      box-shadow: 0 6px 20px rgba(232,82,26,.35);
+      transition: transform .15s, box-shadow .15s, opacity .15s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-submit:hover  { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,82,26,.40); }
+    .btn-submit:active { transform: translateY(0);    box-shadow: 0 4px 14px rgba(232,82,26,.30); }
+    .btn-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+    .spinner {
+      width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.4);
+      border-top-color: #fff; border-radius: 50%;
+      animation: spin .7s linear infinite; display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--navy); color: #fff; padding: 14px 26px; border-radius: 12px;
+      font-weight: 700; font-size: 14px; white-space: nowrap;
+      box-shadow: 0 8px 30px rgba(0,0,0,.18); transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .35s;
+      opacity: 0; z-index: 999; display: flex; align-items: center; gap: 10px;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.success { background: #17a65a; }
+    .toast.error   { background: #d93025; }
+
+    /* ── QR MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(10,18,40,.55);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100; opacity: 0; pointer-events: none; transition: opacity .25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: #fff; border-radius: var(--radius); padding: 36px 40px;
+      text-align: center; max-width: 320px; width: 90%;
+      box-shadow: var(--shadow); transform: scale(.92);
+      transition: transform .3s cubic-bezier(.22,1,.36,1);
+    }
+    .modal-overlay.open .modal-box { transform: scale(1); }
+    .modal-box h2 { color: var(--navy); font-size: 18px; font-weight: 800; margin-bottom: 16px; }
+    .qr-placeholder {
+      width: 160px; height: 160px; margin: 0 auto 16px;
+      background: var(--bg); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px;
+    }
+    .modal-box p { color: var(--muted); font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+    .modal-close {
+      background: var(--navy); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 28px; font-family: 'Nunito', sans-serif; font-weight: 800;
+      font-size: 14px; cursor: pointer; transition: opacity .2s;
+    }
+    .modal-close:hover { opacity: .8; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div>
+      <div class="logo-text">MARS<span class="dot">°</span></div>
+      <small>IT School</small>
+    </div>
+  </div>
+  <div class="nav-lang" onclick="toggleLang()">
+    <span class="globe-icon">🌐</span>
+    <span id="lang-label">O'zb</span>
+  </div>
+</nav>
+
+<!-- MAIN CARD -->
+<main>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-logo">
+        <div class="logo-text">MARS<span class="dot">°</span></div>
+        <small>IT School</small>
+      </div>
+      <a href="#" class="offerta-link" onclick="showToast('Offerta ochilmoqda...','')">
+        Offerta imzolash <span class="arrow">↗</span>
+      </a>
+    </div>
+
+    <h1 id="welcome-text">Spacega xush kelibsiz</h1>
+
+    <!-- TABS -->
+    <div class="tab-row">
+      <button class="tab active" id="tab-student" onclick="switchTab('student')">O'quvchiman</button>
+      <button class="tab"         id="tab-parent"  onclick="switchTab('parent')">Ota-onaman</button>
+    </div>
+
+    <!-- FORM -->
+    <div class="input-group">
+      <input type="text" id="login-input" placeholder="Modme Id or Phone number" autocomplete="username"/>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="pw-input" placeholder="Password" autocomplete="current-password"/>
+      <button class="toggle-pw" onclick="togglePw()" title="Ko'rsatish/yashirish">
+        <span id="eye-icon">🙈</span>
+      </button>
+    </div>
+
+    <div class="qr-link" onclick="openQR()">QR code orqali kirish</div>
+
+    <button class="btn-submit" id="btn-login" onclick="handleLogin()">
+      <span class="spinner" id="spinner"></span>
+      <span id="btn-text">Подвердить</span>
+    </button>
+  </div>
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toast-icon">✓</span>
+  <span id="toast-msg">Xabar</span>
+</div>
+
+<!-- QR MODAL -->
+<div class="modal-overlay" id="qr-modal" onclick="closeQR(event)">
+  <div class="modal-box">
+    <h2>QR kod orqali kirish</h2>
+    <div class="qr-placeholder">📱</div>
+    <p>MARS ilovasini oching va QR kodni<br/>skanerlang</p>
+    <button class="modal-close" onclick="closeQRBtn()">Yopish</button>
+  </div>
+</div>
+
+<script>
+  /* ── Mock "backend" users ── */
+  const USERS = {
+    student: [
+      { id: "student001", phone: "+998901234567", password: "mars123", name: "Alisher" },
+      { id: "admin",      phone: "+998900000000", password: "admin",   name: "Admin" },
+    ],
+    parent: [
+      { id: "parent001",  phone: "+998931112233", password: "parent1", name: "Nodira opa" },
+    ],
+  };
+
+  let currentRole = "student";
+  let pwVisible    = false;
+  let currentLang  = "uz"; // uz | ru
+
+  const i18n = {
+    uz: {
+      welcome:    "Spacega xush kelibsiz",
+      student:    "O'quvchiman",
+      parent:     "Ota-onaman",
+      placeholder_id: "Modme Id yoki Telefon raqam",
+      placeholder_pw: "Parol",
+      qr:         "QR code orqali kirish",
+      btn:        "Подвердить",
+      error_empty:"ID va parolni kiriting",
+      error_wrong:"ID yoki parol noto'g'ri",
+      success:    (n) => `Xush kelibsiz, ${n}! 🎉`,
+    },
+    ru: {
+      welcome:    "Добро пожаловать в Space",
+      student:    "Я ученик",
+      parent:     "Я родитель",
+      placeholder_id: "Modme Id или Номер телефона",
+      placeholder_pw: "Пароль",
+      qr:         "Войти через QR код",
+      btn:        "Подтвердить",
+      error_empty:"Введите ID и пароль",
+      error_wrong:"Неверный ID или пароль",
+      success:    (n) => `Добро пожаловать, ${n}! 🎉`,
+    },
+  };
+
+  function t(key, arg) {
+    const val = i18n[currentLang][key];
+    return typeof val === "function" ? val(arg) : val;
+  }
+
+  function applyLang() {
+    document.getElementById("welcome-text").textContent    = t("welcome");
+    document.getElementById("tab-student").textContent     = t("student");
+    document.getElementById("tab-parent").textContent      = t("parent");
+    document.getElementById("login-input").placeholder     = t("placeholder_id");
+    document.getElementById("pw-input").placeholder        = t("placeholder_pw");
+    document.querySelector(".qr-link").textContent         = t("qr");
+    document.getElementById("btn-text").textContent        = t("btn");
+    document.getElementById("lang-label").textContent      = currentLang === "uz" ? "O'zb" : "Рус";
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === "uz" ? "ru" : "uz";
+    applyLang();
+  }
+
+  function switchTab(role) {
+    currentRole = role;
+    document.getElementById("tab-student").classList.toggle("active", role === "student");
+    document.getElementById("tab-parent").classList.toggle("active",  role === "parent");
+    document.getElementById("login-input").value = "";
+    document.getElementById("pw-input").value    = "";
+  }
+
+  function togglePw() {
+    pwVisible = !pwVisible;
+    const inp = document.getElementById("pw-input");
+    inp.type = pwVisible ? "text" : "password";
+    document.getElementById("eye-icon").textContent = pwVisible ? "👁️" : "🙈";
+  }
+
+  /* ── Simulated async API call ── */
+  function apiLogin(role, id, password) {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        const list = USERS[role] || [];
+        const user = list.find(
+          (u) => (u.id === id || u.phone === id) && u.password === password
+        );
+        if (user) resolve({ ok: true,  user });
+        else       resolve({ ok: false, user: null });
+      }, 1200); // 1.2s network delay simulation
+    });
+  }
+
+  async function handleLogin() {
+    const id  = document.getElementById("login-input").value.trim();
+    const pw  = document.getElementById("pw-input").value.trim();
+
+    if (!id || !pw) { showToast(t("error_empty"), "error"); return; }
+
+    // Loading state
+    const btn     = document.getElementById("btn-login");
+    const spinner = document.getElementById("spinner");
+    const btnText = document.getElementById("btn-text");
+    btn.disabled       = true;
+    spinner.style.display = "block";
+    btnText.style.opacity = ".6";
+
+    const res = await apiLogin(currentRole, id, pw);
+
+    btn.disabled       = false;
+    spinner.style.display = "none";
+    btnText.style.opacity = "1";
+
+    if (res.ok) {
+      showToast(t("success", res.user.name), "success");
+      setTimeout(() => {
+        document.querySelector(".card").style.animation = "fadeUp .4s reverse forwards";
+      }, 900);
+    } else {
+      showToast(t("error_wrong"), "error");
+      shakeCard();
+    }
+  }
+
+  // Enter key support
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleLogin();
+  });
+
+  function shakeCard() {
+    const card = document.querySelector(".card");
+    card.style.animation = "none";
+    card.style.transition = "transform .08s";
+    const seq = [6, -6, 5, -5, 3, 0];
+    let i = 0;
+    const next = () => {
+      if (i >= seq.length) { card.style.transform = ""; return; }
+      card.style.transform = `translateX(${seq[i++]}px)`;
+      setTimeout(next, 70);
+    };
+    next();
+  }
+
+  /* ── Toast ── */
+  let toastTimer;
+  function showToast(msg, type = "") {
+    clearTimeout(toastTimer);
+    const el = document.getElementById("toast");
+    const ic = document.getElementById("toast-icon");
+    const ms = document.getElementById("toast-msg");
+    el.className = "toast";
+    ic.textContent = type === "success" ? "✓" : type === "error" ? "✕" : "ℹ";
+    ms.textContent = msg;
+    if (type) el.classList.add(type);
+    void el.offsetWidth;
+    el.classList.add("show");
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  /* ── QR Modal ── */
+  function openQR() {
+    document.getElementById("qr-modal").classList.add("open");
+  }
+  function closeQR(e) {
+    if (e.target === document.getElementById("qr-modal"))
+      document.getElementById("qr-modal").classList.remove("open");
+  }
+  function closeQRBtn() {
+    document.getElementById("qr-modal").classList.remove("open");
+  }
+
+  applyLang();
+</script>
+</body>
+</html>
+    <h1 id="title">DOM- Document Object Module</h1>
+
+    <script src="./app.js"></script>
+</body>
+</html>
