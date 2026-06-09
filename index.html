@@ -1,288 +1,416 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        .heading{
-            color: red;
-            background-color: black;
-            padding: 10px;
-        }
-    </style>
-</head>
-<body>
-
-
-    <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>MARS IT School — Kirish</title>
+  <title>MARS IT School</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#1a2a5e;--orange:#e8521a;--orange-light:#f0845a;
+      --bg:#f0f2f7;--card:#fff;--sidebar:#fff;
+      --input-bg:#f5f6fa;--input-border:#e2e4ec;
+      --muted:#9aa0b4;--green:#17a65a;--blue:#3b82f6;--cyan:#06b6d4;
+      --shadow:0 20px 60px rgba(26,42,94,.12);--radius:18px;
+    }
+    body{font-family:'Nunito',sans-serif;background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
 
-    :root {
-      --navy: #1a2a5e;
-      --orange: #e8521a;
-      --orange-light: #f0845a;
-      --bg: #f0f2f7;
-      --card: #ffffff;
-      --input-bg: #f5f6fa;
-      --input-border: #e2e4ec;
-      --text: #1a2a5e;
-      --muted: #9aa0b4;
-      --shadow: 0 20px 60px rgba(26,42,94,0.12);
-      --radius: 18px;
-    }
+    /* ════════════════════════════════════
+       LOGIN PAGE
+    ════════════════════════════════════ */
+    #login-page{flex:1;display:flex;flex-direction:column}
+    #login-page nav{background:#fff;border-bottom:1.5px solid #e8eaf0;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between}
+    .logo-wrap .logo-text{font-size:26px;font-weight:900;color:var(--navy);letter-spacing:-1px}
+    .logo-wrap .dot{color:var(--orange);font-size:30px;line-height:1}
+    .logo-wrap small{font-size:10px;color:var(--muted);font-weight:600;display:block;margin-top:-4px}
+    .nav-lang{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);font-size:15px;cursor:pointer;padding:6px 14px;border-radius:30px;transition:background .2s}
+    .nav-lang:hover{background:var(--bg)}
+    #login-page main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 16px}
+    .login-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:40px 44px 44px;width:100%;max-width:480px;animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    .card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+    .offerta-link{display:flex;align-items:center;gap:6px;color:var(--orange);font-weight:800;font-size:15px;text-decoration:none;transition:opacity .2s}
+    .offerta-link:hover{opacity:.75}
+    h1.welcome{font-size:26px;font-weight:900;color:var(--navy);text-align:center;margin-bottom:28px;letter-spacing:-.5px}
+    .tab-row{display:flex;background:var(--input-bg);border-radius:12px;padding:4px;margin-bottom:22px;gap:4px}
+    .tab{flex:1;padding:10px 0;border:none;background:transparent;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;color:var(--muted);border-radius:9px;cursor:pointer;transition:all .22s}
+    .tab.active{background:#fff;color:var(--navy);box-shadow:0 2px 10px rgba(26,42,94,.10)}
+    .input-group{position:relative;margin-bottom:14px}
+    .input-group input{width:100%;padding:15px 18px;border:2px solid var(--input-border);border-radius:12px;background:var(--input-bg);font-family:'Nunito',sans-serif;font-size:15px;color:var(--navy);outline:none;transition:border-color .2s,box-shadow .2s}
+    .input-group input::placeholder{color:var(--muted)}
+    .input-group input:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(232,82,26,.09)}
+    .toggle-pw{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;display:flex;align-items:center}
+    .qr-link{text-align:center;margin:8px 0 22px;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;transition:color .2s}
+    .qr-link:hover{color:var(--orange)}
+    .btn-submit{width:100%;padding:15px;background:linear-gradient(135deg,var(--orange-light),var(--orange));border:none;border-radius:12px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;color:#fff;letter-spacing:.3px;box-shadow:0 6px 20px rgba(232,82,26,.35);transition:transform .15s,box-shadow .15s,opacity .15s;display:flex;align-items:center;justify-content:center;gap:10px}
+    .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,82,26,.40)}
+    .btn-submit:active{transform:translateY(0);box-shadow:0 4px 14px rgba(232,82,26,.30)}
+    .btn-submit:disabled{opacity:.65;cursor:not-allowed;transform:none}
+    .spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+    @keyframes spin{to{transform:rotate(360deg)}}
 
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: var(--bg);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    /* ════════════════════════════════════
+       DASHBOARD
+    ════════════════════════════════════ */
+    #dashboard-page{display:none;flex-direction:column;min-height:100vh}
 
-    /* ── NAVBAR ── */
-    nav {
-      background: #fff;
-      border-bottom: 1.5px solid #e8eaf0;
-      padding: 0 40px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-logo { display: flex; align-items: center; gap: 4px; }
-    .nav-logo .logo-text {
-      font-size: 26px; font-weight: 900; color: var(--navy); letter-spacing: -1px;
-    }
-    .nav-logo .dot { color: var(--orange); font-size: 32px; line-height: 1; }
-    .nav-logo small { font-size: 10px; color: var(--muted); font-weight: 600; display: block; margin-top: -4px; }
-    .nav-lang {
-      display: flex; align-items: center; gap: 8px;
-      font-weight: 700; color: var(--navy); font-size: 15px; cursor: pointer;
-      padding: 6px 14px; border-radius: 30px; transition: background .2s;
-    }
-    .nav-lang:hover { background: var(--bg); }
-    .globe-icon { font-size: 22px; }
+    /* TOP NAV */
+    .top-nav{background:#fff;border-bottom:1.5px solid #e8eaf0;height:64px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+    .top-nav .logo-text{font-size:24px;font-weight:900;color:var(--navy);letter-spacing:-1px}
+    .top-nav .dot{color:var(--orange)}
+    .top-nav-right{display:flex;align-items:center;gap:10px}
+    .stat-chip{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:20px;padding:7px 14px;font-weight:800;font-size:14px;color:var(--navy)}
+    .stat-chip span{font-size:16px}
+    .btn-subscribe{background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;border:none;border-radius:20px;padding:9px 20px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:opacity .2s}
+    .btn-subscribe:hover{opacity:.85}
+    .avatar-btn{width:40px;height:40px;border-radius:50%;background:var(--bg);border:2px solid #e2e4ec;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;transition:border-color .2s}
+    .avatar-btn:hover{border-color:var(--orange)}
+    .notif-btn{width:36px;height:36px;border-radius:50%;background:none;border:none;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;position:relative}
 
-    /* ── MAIN ── */
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 16px;
-    }
+    /* LAYOUT */
+    .dash-body{display:flex;flex:1}
 
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 40px 44px 44px;
-      width: 100%;
-      max-width: 480px;
-      animation: fadeUp .45s cubic-bezier(.22,1,.36,1) both;
-    }
+    /* SIDEBAR */
+    .sidebar{width:220px;min-height:calc(100vh - 64px);background:#fff;border-right:1.5px solid #e8eaf0;padding:16px 12px;display:flex;flex-direction:column;gap:4px;position:relative}
+    .sidebar-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;color:var(--muted);transition:all .18s;text-decoration:none}
+    .sidebar-item:hover{background:var(--bg);color:var(--navy)}
+    .sidebar-item.active{background:var(--orange);color:#fff}
+    .sidebar-item .si-icon{font-size:18px;width:22px;text-align:center}
+    .sidebar-avatar{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;align-items:center}
+    .sidebar-avatar img,.sidebar-avatar .av-placeholder{width:110px;height:140px;object-fit:cover;border-radius:12px}
+    .sidebar-avatar .av-placeholder{background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:50px}
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    /* MAIN CONTENT */
+    .dash-main{flex:1;padding:24px;display:flex;flex-direction:column;gap:20px;overflow-y:auto}
+    .dash-right{width:260px;padding:24px 20px;border-left:1.5px solid #e8eaf0;background:#fff;display:flex;flex-direction:column;gap:16px}
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 32px;
-    }
-    .card-logo .logo-text { font-size: 22px; font-weight: 900; color: var(--navy); letter-spacing: -1px; }
-    .card-logo .dot { color: var(--orange); }
-    .card-logo small { font-size: 9px; color: var(--muted); font-weight: 600; }
-    .offerta-link {
-      display: flex; align-items: center; gap: 6px;
-      color: var(--orange); font-weight: 800; font-size: 15px;
-      text-decoration: none; transition: opacity .2s;
-    }
-    .offerta-link:hover { opacity: .75; }
-    .offerta-link .arrow { font-size: 18px; }
+    /* GAME MAP BANNER */
+    .game-banner{border-radius:var(--radius);overflow:hidden;position:relative;height:240px;background:linear-gradient(135deg,#4ade80 0%,#22c55e 30%,#16a34a 60%,#15803d 100%)}
+    .game-map-art{position:absolute;inset:0;overflow:hidden}
+    .map-island{position:absolute;bottom:0;left:0;right:0;height:60%;background:linear-gradient(to top,#a3e635,#4ade80);border-radius:60% 60% 0 0/30% 30% 0 0}
+    .map-water{position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(to top,#0ea5e9,#38bdf8);border-radius:0}
+    .map-path{position:absolute;bottom:35%;left:10%;width:80%;height:4px;background:rgba(255,255,255,.7);border-radius:4px}
+    .map-tree{position:absolute;font-size:36px}
+    .map-building{position:absolute;font-size:42px}
+    .map-step{position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+    .map-hero{position:absolute;font-size:32px}
+    .level-badge{position:absolute;top:16px;left:16px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:12px;color:#fff}
+    .lvl-circle{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-direction:column;line-height:1.1}
+    .lvl-circle span{font-size:7px;font-weight:700;opacity:.8}
+    .lvl-info{display:flex;flex-direction:column;gap:4px}
+    .lvl-info b{font-size:15px;font-weight:900}
+    .xp-bar{width:120px;height:6px;background:rgba(255,255,255,.3);border-radius:3px;overflow:hidden}
+    .xp-fill{height:100%;background:linear-gradient(90deg,#fbbf24,#f97316);border-radius:3px;width:62%}
+    .podrobnee-btn{position:absolute;bottom:16px;right:16px;background:rgba(255,255,255,.25);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:8px 16px;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;transition:background .2s}
+    .podrobnee-btn:hover{background:rgba(255,255,255,.4)}
 
-    h1 {
-      font-size: 26px; font-weight: 900; color: var(--navy);
-      text-align: center; margin-bottom: 28px; letter-spacing: -.5px;
-    }
+    /* COURSE CARD */
+    .course-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:0 4px 20px rgba(26,42,94,.07)}
+    .course-top{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .circle-progress{position:relative;width:60px;height:60px;flex-shrink:0}
+    .circle-progress svg{transform:rotate(-90deg)}
+    .circle-bg{fill:none;stroke:#e8eaf0;stroke-width:5}
+    .circle-fill{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-dasharray:157;stroke-dashoffset:77;transition:stroke-dashoffset .6s ease}
+    .circle-star{position:absolute;top:-6px;right:-6px;font-size:16px}
+    .circle-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--blue)}
+    .course-info{flex:1}
+    .course-info h3{font-size:17px;font-weight:900;color:var(--navy);margin-bottom:2px}
+    .course-info .course-code{font-size:12px;color:var(--muted);font-weight:600}
+    .course-stats{margin-left:auto;text-align:right}
+    .course-stats .num{font-size:20px;font-weight:900;color:var(--navy)}
+    .course-stats .lbl{font-size:11px;color:var(--muted);font-weight:600}
+    .course-stats .continue-btn{color:var(--blue);font-weight:800;font-size:14px;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;margin-left:auto}
 
-    /* ── TAB ── */
-    .tab-row {
-      display: flex;
-      background: var(--input-bg);
-      border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 22px;
-      gap: 4px;
-    }
-    .tab {
-      flex: 1; padding: 10px 0; border: none; background: transparent;
-      font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700;
-      color: var(--muted); border-radius: 9px; cursor: pointer; transition: all .22s;
-    }
-    .tab.active {
-      background: #fff; color: var(--navy);
-      box-shadow: 0 2px 10px rgba(26,42,94,.10);
-    }
+    /* MODULE TABS */
+    .module-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .mod-tab{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;border:1.5px solid #e2e4ec;background:transparent;font-family:'Nunito',sans-serif;color:var(--muted);transition:all .18s}
+    .mod-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .mod-tab:hover:not(.active){border-color:var(--navy);color:var(--navy)}
 
-    /* ── INPUTS ── */
-    .input-group { position: relative; margin-bottom: 14px; }
-    .input-group input {
-      width: 100%; padding: 15px 18px; border: 2px solid var(--input-border);
-      border-radius: 12px; background: var(--input-bg);
-      font-family: 'Nunito', sans-serif; font-size: 15px; color: var(--navy);
-      outline: none; transition: border-color .2s, box-shadow .2s;
-    }
-    .input-group input::placeholder { color: var(--muted); }
-    .input-group input:focus {
-      border-color: var(--orange); background: #fff;
-      box-shadow: 0 0 0 4px rgba(232,82,26,.09);
-    }
-    .toggle-pw {
-      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-      background: none; border: none; cursor: pointer; color: var(--muted);
-      font-size: 20px; display: flex; align-items: center;
-    }
+    /* LESSONS GRID */
+    .lessons-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .lesson-item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy)}
+    .lesson-item .check{color:var(--green);font-size:14px}
+    .lesson-exam{grid-column:3;display:flex;align-items:center;gap:8px}
+    .exam-btn{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:opacity .2s}
+    .exam-btn:hover{opacity:.85}
 
-    /* ── QR LINK ── */
-    .qr-link {
-      text-align: center; margin: 8px 0 22px;
-      color: var(--muted); font-size: 14px; font-weight: 600;
-      cursor: pointer; transition: color .2s;
-    }
-    .qr-link:hover { color: var(--orange); }
+    /* BOTTOM ROW */
+    .bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .extra-lesson-card,.unity-card{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:0 4px 20px rgba(26,42,94,.07)}
+    .extra-lesson-card h4,.unity-card-info h4{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:12px}
+    .days-row{display:flex;gap:8px;flex-wrap:wrap}
+    .day-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+    .day-label{font-size:11px;font-weight:800;color:var(--muted)}
+    .day-add{width:34px;height:34px;border-radius:50%;border:2px dashed #d1d5db;background:none;cursor:pointer;font-size:18px;color:var(--muted);display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'Nunito',sans-serif}
+    .day-add:hover{border-color:var(--orange);color:var(--orange);background:rgba(232,82,26,.06)}
+    .unity-card{display:flex;align-items:center;gap:16px}
+    .unity-icon{width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,#0ea5e9,#0284c7);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+    .unity-card-info .pct{color:var(--muted);font-size:13px;font-weight:600}
+    .unity-card-info .cont{color:var(--blue);font-weight:800;font-size:14px;cursor:pointer}
+    .unity-card-info .cont:hover{text-decoration:underline}
 
-    /* ── BUTTON ── */
-    .btn-submit {
-      width: 100%; padding: 15px;
-      background: linear-gradient(135deg, var(--orange-light), var(--orange));
-      border: none; border-radius: 12px; cursor: pointer;
-      font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 800;
-      color: #fff; letter-spacing: .3px;
-      box-shadow: 0 6px 20px rgba(232,82,26,.35);
-      transition: transform .15s, box-shadow .15s, opacity .15s;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-    }
-    .btn-submit:hover  { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,82,26,.40); }
-    .btn-submit:active { transform: translateY(0);    box-shadow: 0 4px 14px rgba(232,82,26,.30); }
-    .btn-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
-    .spinner {
-      width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.4);
-      border-top-color: #fff; border-radius: 50%;
-      animation: spin .7s linear infinite; display: none;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    /* RIGHT PANEL */
+    .tasks-panel h3{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:12px}
+    .task-item{border-left:3px solid var(--orange);padding:10px 12px;background:var(--bg);border-radius:0 10px 10px 0;margin-bottom:8px}
+    .task-item .task-name{font-weight:800;font-size:14px;color:var(--navy)}
+    .task-item .task-warn{font-size:18px}
+    .task-do{color:var(--orange);font-size:12px;font-weight:700;cursor:pointer;margin-top:4px;display:inline-block}
+    .task-do:hover{text-decoration:underline}
+    .see-all{color:var(--blue);font-weight:800;font-size:13px;cursor:pointer;text-align:right;display:block;margin-top:4px}
+    .fab{position:fixed;bottom:28px;right:28px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#7c3aed);border:none;cursor:pointer;font-size:22px;color:#fff;box-shadow:0 6px 24px rgba(124,58,237,.45);transition:transform .18s}
+    .fab:hover{transform:scale(1.08)}
 
-    /* ── TOAST ── */
-    .toast {
-      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
-      background: var(--navy); color: #fff; padding: 14px 26px; border-radius: 12px;
-      font-weight: 700; font-size: 14px; white-space: nowrap;
-      box-shadow: 0 8px 30px rgba(0,0,0,.18); transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .35s;
-      opacity: 0; z-index: 999; display: flex; align-items: center; gap: 10px;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-    .toast.success { background: #17a65a; }
-    .toast.error   { background: #d93025; }
+    /* TOAST */
+    .toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:14px 26px;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s;opacity:0;z-index:999;display:flex;align-items:center;gap:10px}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+    .toast.success{background:#17a65a}
+    .toast.error{background:#d93025}
 
-    /* ── QR MODAL ── */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(10,18,40,.55);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 100; opacity: 0; pointer-events: none; transition: opacity .25s;
-    }
-    .modal-overlay.open { opacity: 1; pointer-events: all; }
-    .modal-box {
-      background: #fff; border-radius: var(--radius); padding: 36px 40px;
-      text-align: center; max-width: 320px; width: 90%;
-      box-shadow: var(--shadow); transform: scale(.92);
-      transition: transform .3s cubic-bezier(.22,1,.36,1);
-    }
-    .modal-overlay.open .modal-box { transform: scale(1); }
-    .modal-box h2 { color: var(--navy); font-size: 18px; font-weight: 800; margin-bottom: 16px; }
-    .qr-placeholder {
-      width: 160px; height: 160px; margin: 0 auto 16px;
-      background: var(--bg); border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 64px;
-    }
-    .modal-box p { color: var(--muted); font-size: 13px; font-weight: 600; margin-bottom: 20px; }
-    .modal-close {
-      background: var(--navy); color: #fff; border: none; border-radius: 10px;
-      padding: 10px 28px; font-family: 'Nunito', sans-serif; font-weight: 800;
-      font-size: 14px; cursor: pointer; transition: opacity .2s;
-    }
-    .modal-close:hover { opacity: .8; }
+    /* QR MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(10,18,40,.55);display:flex;align-items:center;justify-content:center;z-index:100;opacity:0;pointer-events:none;transition:opacity .25s}
+    .modal-overlay.open{opacity:1;pointer-events:all}
+    .modal-box{background:#fff;border-radius:var(--radius);padding:36px 40px;text-align:center;max-width:320px;width:90%;box-shadow:var(--shadow);transform:scale(.92);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+    .modal-overlay.open .modal-box{transform:scale(1)}
+    .modal-box h2{color:var(--navy);font-size:18px;font-weight:800;margin-bottom:16px}
+    .qr-placeholder{width:160px;height:160px;margin:0 auto 16px;background:var(--bg);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px}
+    .modal-box p{color:var(--muted);font-size:13px;font-weight:600;margin-bottom:20px}
+    .modal-close{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:10px 28px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:opacity .2s}
+    .modal-close:hover{opacity:.8}
+
+    /* TRANSITION */
+    .page-out{animation:pageOut .4s cubic-bezier(.22,1,.36,1) forwards}
+    @keyframes pageOut{to{opacity:0;transform:scale(.96)}}
+    .page-in{animation:pageIn .5s cubic-bezier(.22,1,.36,1) both}
+    @keyframes pageIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
   </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav>
-  <div class="nav-logo">
-    <div>
+<!-- ══════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════ -->
+<div id="login-page">
+  <nav>
+    <div class="logo-wrap">
       <div class="logo-text">MARS<span class="dot">°</span></div>
       <small>IT School</small>
     </div>
-  </div>
-  <div class="nav-lang" onclick="toggleLang()">
-    <span class="globe-icon">🌐</span>
-    <span id="lang-label">O'zb</span>
-  </div>
-</nav>
-
-<!-- MAIN CARD -->
-<main>
-  <div class="card">
-    <div class="card-header">
-      <div class="card-logo">
-        <div class="logo-text">MARS<span class="dot">°</span></div>
-        <small>IT School</small>
+    <div class="nav-lang" onclick="toggleLang()">
+      🌐 <span id="lang-label">O'zb</span>
+    </div>
+  </nav>
+  <main>
+    <div class="login-card" id="login-card">
+      <div class="card-header">
+        <div class="logo-wrap">
+          <div class="logo-text" style="font-size:20px">MARS<span class="dot">°</span></div>
+          <small>IT School</small>
+        </div>
+        <a href="#" class="offerta-link" onclick="showToast('Offerta ochilmoqda...','')">
+          Offerta imzolash ↗
+        </a>
       </div>
-      <a href="#" class="offerta-link" onclick="showToast('Offerta ochilmoqda...','')">
-        Offerta imzolash <span class="arrow">↗</span>
-      </a>
-    </div>
-
-    <h1 id="welcome-text">Spacega xush kelibsiz</h1>
-
-    <!-- TABS -->
-    <div class="tab-row">
-      <button class="tab active" id="tab-student" onclick="switchTab('student')">O'quvchiman</button>
-      <button class="tab"         id="tab-parent"  onclick="switchTab('parent')">Ota-onaman</button>
-    </div>
-
-    <!-- FORM -->
-    <div class="input-group">
-      <input type="text" id="login-input" placeholder="Modme Id or Phone number" autocomplete="username"/>
-    </div>
-
-    <div class="input-group">
-      <input type="password" id="pw-input" placeholder="Password" autocomplete="current-password"/>
-      <button class="toggle-pw" onclick="togglePw()" title="Ko'rsatish/yashirish">
-        <span id="eye-icon">🙈</span>
+      <h1 class="welcome" id="welcome-text">Spacega xush kelibsiz</h1>
+      <div class="tab-row">
+        <button class="tab active" id="tab-student" onclick="switchTab('student')">O'quvchiman</button>
+        <button class="tab" id="tab-parent" onclick="switchTab('parent')">Ota-onaman</button>
+      </div>
+      <div class="input-group">
+        <input type="text" id="login-input" placeholder="Modme Id or Phone number" autocomplete="username"/>
+      </div>
+      <div class="input-group">
+        <input type="password" id="pw-input" placeholder="Password" autocomplete="current-password"/>
+        <button class="toggle-pw" onclick="togglePw()"><span id="eye-icon">🙈</span></button>
+      </div>
+      <div class="qr-link" onclick="openQR()">QR code orqali kirish</div>
+      <button class="btn-submit" id="btn-login" onclick="handleLogin()">
+        <span class="spinner" id="spinner"></span>
+        <span id="btn-text">Подвердить</span>
       </button>
     </div>
+  </main>
+</div>
 
-    <div class="qr-link" onclick="openQR()">QR code orqali kirish</div>
-
-    <button class="btn-submit" id="btn-login" onclick="handleLogin()">
-      <span class="spinner" id="spinner"></span>
-      <span id="btn-text">Подвердить</span>
-    </button>
+<!-- ══════════════════════════════════════
+     DASHBOARD PAGE
+══════════════════════════════════════ -->
+<div id="dashboard-page">
+  <!-- TOP NAV -->
+  <div class="top-nav">
+    <div class="logo-wrap" style="cursor:pointer" onclick="logout()">
+      <div class="logo-text top-nav" style="font-size:22px;background:none;border:none;padding:0">MARS<span class="dot">°</span></div>
+    </div>
+    <div class="top-nav-right">
+      <div class="stat-chip"><span>💵</span> 919,000.59</div>
+      <div class="stat-chip"><span>🔥</span> 3</div>
+      <div class="stat-chip"><span>🪙</span> 101</div>
+      <div class="stat-chip"><span>⚡</span> 1,550</div>
+      <button class="btn-subscribe">Подписаться</button>
+      <button class="notif-btn">🔔</button>
+      <button class="avatar-btn" onclick="logout()" title="Chiqish">👤</button>
+    </div>
   </div>
-</main>
+
+  <div class="dash-body">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <a class="sidebar-item active" href="#"><span class="si-icon">🏠</span> Главная</a>
+      <a class="sidebar-item" href="#"><span class="si-icon">📚</span> Мои курсы</a>
+      <a class="sidebar-item" href="#"><span class="si-icon">🎬</span> Эдуверс</a>
+      <a class="sidebar-item" href="#"><span class="si-icon">💻</span> &lt;MarsCode/&gt;</a>
+      <a class="sidebar-item" href="#"><span class="si-icon">📰</span> Блог</a>
+      <a class="sidebar-item" href="#"><span class="si-icon">💳</span> Оплата онлайн</a>
+      <a class="sidebar-item" href="#"><span class="si-icon">🛍️</span> Спейс шоп</a>
+      <div class="sidebar-avatar">
+        <div class="av-placeholder">🧒</div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="dash-main">
+
+      <!-- GAME MAP BANNER -->
+      <div class="game-banner">
+        <div class="game-map-art">
+          <div class="map-water"></div>
+          <div class="map-island"></div>
+          <div class="map-tree" style="bottom:44%;left:15%;font-size:40px">🌴</div>
+          <div class="map-tree" style="bottom:50%;left:38%;font-size:32px">🌳</div>
+          <div class="map-tree" style="bottom:48%;left:55%;font-size:28px">🌲</div>
+          <div class="map-building" style="bottom:44%;right:18%;font-size:52px">🏛️</div>
+          <div class="map-building" style="bottom:40%;right:6%;font-size:38px">⛵</div>
+          <div class="map-step" style="bottom:40%;left:26%">5</div>
+          <div class="map-step" style="bottom:38%;left:44%">6</div>
+          <div class="map-step" style="bottom:52%;left:60%">7</div>
+          <div class="map-step" style="bottom:62%;left:50%">8</div>
+          <div class="map-step" style="bottom:72%;left:60%;background:#a78bfa;color:#fff">3</div>
+          <div class="map-hero" style="bottom:41%;left:18%">🧍</div>
+        </div>
+        <div class="level-badge">
+          <div class="lvl-circle">4<span>LVL</span></div>
+          <div class="lvl-info">
+            <b>Ваш уровень</b>
+            <div class="xp-bar"><div class="xp-fill"></div></div>
+          </div>
+        </div>
+        <button class="podrobnee-btn" onclick="showToast('Batafsil sahifa ochilmoqda...','')">↗ Подробнее</button>
+      </div>
+
+      <!-- COURSE CARD -->
+      <div class="course-card">
+        <div class="course-top">
+          <div class="circle-progress">
+            <svg width="60" height="60" viewBox="0 0 60 60">
+              <circle class="circle-bg" cx="30" cy="30" r="25"/>
+              <circle class="circle-fill" cx="30" cy="30" r="25"/>
+            </svg>
+            <div class="circle-star">⭐</div>
+            <div class="circle-pct">51%</div>
+          </div>
+          <div class="course-info">
+            <h3>[New] Front-End</h3>
+            <div class="course-code">nF-315</div>
+          </div>
+          <div class="course-stats">
+            <div style="display:flex;gap:20px;align-items:flex-end;justify-content:flex-end">
+              <div><div class="num">65</div><div class="lbl">выполнено</div></div>
+              <div><div class="num">63</div><div class="lbl">урок</div></div>
+              <button class="continue-btn" onclick="showToast('Dars davom ettirilmoqda...','')">Продолжить ›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE TABS -->
+        <div class="module-tabs" id="module-tabs">
+          <button class="mod-tab active" onclick="selectModule(this,0)">module 1 <b>12</b></button>
+          <button class="mod-tab" onclick="selectModule(this,1)">module 2 <b>12</b></button>
+          <button class="mod-tab" onclick="selectModule(this,2)">module 3 <b>12</b></button>
+          <button class="mod-tab" onclick="selectModule(this,3)">module 4 <b>12</b></button>
+          <button class="mod-tab" onclick="selectModule(this,4)">module 5 <b>12</b></button>
+          <button class="mod-tab" onclick="selectModule(this,5)">module 6 <b>12</b></button>
+          <button class="mod-tab" onclick="selectModule(this,6)">module 7 <b>12</b></button>
+          <button class="mod-tab" onclick="selectModule(this,7)">module 8 <b>12</b></button>
+          <button class="mod-tab" onclick="selectModule(this,8)">module 9 <b>12</b></button>
+        </div>
+
+        <!-- LESSONS -->
+        <div class="lessons-grid" id="lessons-grid">
+          <div class="lesson-item"><span class="check">✔</span> Введение Front-End</div>
+          <div class="lesson-item"><span class="check">✔</span> Использование HTML-тегов и расш...</div>
+          <div class="lesson-item"><span class="check">✔</span> Теги iframe и &lt;a&gt;</div>
+          <div class="lesson-item"><span class="check">✔</span> Типы изображений и тег img</div>
+          <div class="lesson-item"><span class="check">✔</span> Список элементов</div>
+          <div class="lesson-item"><span class="check">✔</span> Экзамен</div>
+          <div class="lesson-item"><span class="check">✔</span> Введение в CSS</div>
+          <div class="lesson-item"><span class="check">✔</span> CSS продолжение</div>
+          <div class="lesson-item"><span class="check">✔</span> Table</div>
+          <div class="lesson-item"><span class="check">✔</span> Теги формы</div>
+          <div class="lesson-item"><span class="check">✔</span> Box Modeling</div>
+          <div class="lesson-exam">
+            <button class="exam-btn" onclick="showToast('Imtihon boshlanmoqda... 🎯','')">▶ Экзамен</button>
+            <button class="exam-btn" style="background:var(--cyan)" onclick="showToast('Davom ettirilmoqda...','')">Продолжить</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div class="bottom-row">
+        <div class="extra-lesson-card">
+          <h4>Дополнительный урок</h4>
+          <div class="days-row">
+            <div class="day-col"><span class="day-label">Пн</span><button class="day-add" onclick="addDay(this)">+</button></div>
+            <div class="day-col"><span class="day-label">Вт</span><button class="day-add" onclick="addDay(this)">+</button></div>
+            <div class="day-col"><span class="day-label">Ср</span><button class="day-add" onclick="addDay(this)">+</button></div>
+            <div class="day-col"><span class="day-label">Чт</span><button class="day-add" onclick="addDay(this)">+</button></div>
+            <div class="day-col"><span class="day-label">Пт</span><button class="day-add" onclick="addDay(this)">+</button></div>
+            <div class="day-col"><span class="day-label">Сб</span><button class="day-add" onclick="addDay(this)">+</button></div>
+          </div>
+        </div>
+        <div class="unity-card">
+          <div class="unity-icon">▶</div>
+          <div class="unity-card-info">
+            <h4>Unity</h4>
+            <div class="pct">100% выполнено</div>
+            <div class="cont" onclick="showToast('Unity kursi ochilmoqda...','')">Продолжить ›</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="dash-right">
+      <div class="tasks-panel">
+        <h3>Задания</h3>
+        <div class="task-item">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="task-name">CSS variables</span>
+            <span class="task-warn">⚠️</span>
+          </div>
+          <span class="task-do" onclick="showToast('Vazifa ochilmoqda...','')">Выполнить задание</span>
+        </div>
+        <div class="task-item">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="task-name">Flexbox layout</span>
+            <span class="task-warn">⚠️</span>
+          </div>
+          <span class="task-do" onclick="showToast('Vazifa ochilmoqda...','')">Выполнить задание</span>
+        </div>
+        <div class="task-item">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="task-name">Grid система</span>
+            <span class="task-warn">⚠️</span>
+          </div>
+          <span class="task-do" onclick="showToast('Vazifa ochilmoqda...','')">Выполнить задание</span>
+        </div>
+        <span class="see-all" onclick="showToast('Barcha vazifalar...','')">Все ›</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab" onclick="showToast('AI yordamchi ✨','')">✦</button>
+</div>
 
 <!-- TOAST -->
 <div class="toast" id="toast">
@@ -301,182 +429,201 @@
 </div>
 
 <script>
-  /* ── Mock "backend" users ── */
+  /* ── DATA ── */
   const USERS = {
     student: [
-      { id: "student001", phone: "+998901234567", password: "mars123", name: "Alisher" },
-      { id: "admin",      phone: "+998900000000", password: "admin",   name: "Admin" },
+      { id:"student001", phone:"+998901234567", password:"mars123", name:"Alisher" },
+      { id:"admin",      phone:"+998900000000", password:"admin",   name:"Admin" },
     ],
     parent: [
-      { id: "parent001",  phone: "+998931112233", password: "parent1", name: "Nodira opa" },
+      { id:"parent001", phone:"+998931112233", password:"parent1", name:"Nodira opa" },
     ],
   };
 
-  let currentRole = "student";
-  let pwVisible    = false;
-  let currentLang  = "uz"; // uz | ru
+  const MODULES = [
+    ["Введение Front-End","Типы изображений и тег img","Введение в CSS","Теги формы",
+     "Использование HTML-тегов и расш...","Список элементов","CSS продолжение","Box Modeling",
+     "Теги iframe и <a>","Экзамен","Table","Экзамен 🎯"],
+    ["Селекторы CSS","Flexbox основы","Grid система","Псевдоклассы",
+     "Медиазапросы","Анимации CSS","Transitions","Box Shadow",
+     "CSS Variables","Позиционирование","z-index","Экзамен 🎯"],
+    ["JavaScript основы","Переменные и типы","Функции","Массивы",
+     "Объекты","Циклы","DOM-манипуляции","События",
+     "Fetch API","Промисы","Async/Await","Экзамен 🎯"],
+  ];
 
+  let currentRole="student", pwVisible=false, currentLang="uz";
+
+  /* ── i18n ── */
   const i18n = {
-    uz: {
-      welcome:    "Spacega xush kelibsiz",
-      student:    "O'quvchiman",
-      parent:     "Ota-onaman",
-      placeholder_id: "Modme Id yoki Telefon raqam",
-      placeholder_pw: "Parol",
-      qr:         "QR code orqali kirish",
-      btn:        "Подвердить",
-      error_empty:"ID va parolni kiriting",
-      error_wrong:"ID yoki parol noto'g'ri",
-      success:    (n) => `Xush kelibsiz, ${n}! 🎉`,
-    },
-    ru: {
-      welcome:    "Добро пожаловать в Space",
-      student:    "Я ученик",
-      parent:     "Я родитель",
-      placeholder_id: "Modme Id или Номер телефона",
-      placeholder_pw: "Пароль",
-      qr:         "Войти через QR код",
-      btn:        "Подтвердить",
-      error_empty:"Введите ID и пароль",
-      error_wrong:"Неверный ID или пароль",
-      success:    (n) => `Добро пожаловать, ${n}! 🎉`,
-    },
+    uz:{ welcome:"Spacega xush kelibsiz", student:"O'quvchiman", parent:"Ota-onaman",
+         placeholder_id:"Modme Id yoki Telefon raqam", placeholder_pw:"Parol",
+         qr:"QR code orqali kirish", btn:"Подвердить",
+         error_empty:"ID va parolni kiriting", error_wrong:"ID yoki parol noto'g'ri",
+         success:(n)=>`Xush kelibsiz, ${n}! 🎉` },
+    ru:{ welcome:"Добро пожаловать в Space", student:"Я ученик", parent:"Я родитель",
+         placeholder_id:"Modme Id или Номер телефона", placeholder_pw:"Пароль",
+         qr:"Войти через QR код", btn:"Подтвердить",
+         error_empty:"Введите ID и пароль", error_wrong:"Неверный ID или пароль",
+         success:(n)=>`Добро пожаловать, ${n}! 🎉` },
   };
+  const t=(k,a)=>{ const v=i18n[currentLang][k]; return typeof v==="function"?v(a):v; };
 
-  function t(key, arg) {
-    const val = i18n[currentLang][key];
-    return typeof val === "function" ? val(arg) : val;
+  function applyLang(){
+    document.getElementById("welcome-text").textContent=t("welcome");
+    document.getElementById("tab-student").textContent=t("student");
+    document.getElementById("tab-parent").textContent=t("parent");
+    document.getElementById("login-input").placeholder=t("placeholder_id");
+    document.getElementById("pw-input").placeholder=t("placeholder_pw");
+    document.querySelector(".qr-link").textContent=t("qr");
+    document.getElementById("btn-text").textContent=t("btn");
+    document.getElementById("lang-label").textContent=currentLang==="uz"?"O'zb":"Рус";
+  }
+  function toggleLang(){ currentLang=currentLang==="uz"?"ru":"uz"; applyLang(); }
+  function switchTab(role){
+    currentRole=role;
+    document.getElementById("tab-student").classList.toggle("active",role==="student");
+    document.getElementById("tab-parent").classList.toggle("active",role==="parent");
+    document.getElementById("login-input").value="";
+    document.getElementById("pw-input").value="";
+  }
+  function togglePw(){
+    pwVisible=!pwVisible;
+    document.getElementById("pw-input").type=pwVisible?"text":"password";
+    document.getElementById("eye-icon").textContent=pwVisible?"👁️":"🙈";
   }
 
-  function applyLang() {
-    document.getElementById("welcome-text").textContent    = t("welcome");
-    document.getElementById("tab-student").textContent     = t("student");
-    document.getElementById("tab-parent").textContent      = t("parent");
-    document.getElementById("login-input").placeholder     = t("placeholder_id");
-    document.getElementById("pw-input").placeholder        = t("placeholder_pw");
-    document.querySelector(".qr-link").textContent         = t("qr");
-    document.getElementById("btn-text").textContent        = t("btn");
-    document.getElementById("lang-label").textContent      = currentLang === "uz" ? "O'zb" : "Рус";
-  }
-
-  function toggleLang() {
-    currentLang = currentLang === "uz" ? "ru" : "uz";
-    applyLang();
-  }
-
-  function switchTab(role) {
-    currentRole = role;
-    document.getElementById("tab-student").classList.toggle("active", role === "student");
-    document.getElementById("tab-parent").classList.toggle("active",  role === "parent");
-    document.getElementById("login-input").value = "";
-    document.getElementById("pw-input").value    = "";
-  }
-
-  function togglePw() {
-    pwVisible = !pwVisible;
-    const inp = document.getElementById("pw-input");
-    inp.type = pwVisible ? "text" : "password";
-    document.getElementById("eye-icon").textContent = pwVisible ? "👁️" : "🙈";
-  }
-
-  /* ── Simulated async API call ── */
-  function apiLogin(role, id, password) {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        const list = USERS[role] || [];
-        const user = list.find(
-          (u) => (u.id === id || u.phone === id) && u.password === password
-        );
-        if (user) resolve({ ok: true,  user });
-        else       resolve({ ok: false, user: null });
-      }, 1200); // 1.2s network delay simulation
+  /* ── API simulation ── */
+  function apiLogin(role,id,password){
+    return new Promise(resolve=>{
+      setTimeout(()=>{
+        const user=(USERS[role]||[]).find(u=>(u.id===id||u.phone===id)&&u.password===password);
+        resolve(user?{ok:true,user}:{ok:false,user:null});
+      },1200);
     });
   }
 
-  async function handleLogin() {
-    const id  = document.getElementById("login-input").value.trim();
-    const pw  = document.getElementById("pw-input").value.trim();
+  async function handleLogin(){
+    const id=document.getElementById("login-input").value.trim();
+    const pw=document.getElementById("pw-input").value.trim();
+    if(!id||!pw){ showToast(t("error_empty"),"error"); return; }
 
-    if (!id || !pw) { showToast(t("error_empty"), "error"); return; }
+    const btn=document.getElementById("btn-login");
+    const spinner=document.getElementById("spinner");
+    const btnText=document.getElementById("btn-text");
+    btn.disabled=true; spinner.style.display="block"; btnText.style.opacity=".6";
 
-    // Loading state
-    const btn     = document.getElementById("btn-login");
-    const spinner = document.getElementById("spinner");
-    const btnText = document.getElementById("btn-text");
-    btn.disabled       = true;
-    spinner.style.display = "block";
-    btnText.style.opacity = ".6";
+    const res=await apiLogin(currentRole,id,pw);
+    btn.disabled=false; spinner.style.display="none"; btnText.style.opacity="1";
 
-    const res = await apiLogin(currentRole, id, pw);
-
-    btn.disabled       = false;
-    spinner.style.display = "none";
-    btnText.style.opacity = "1";
-
-    if (res.ok) {
-      showToast(t("success", res.user.name), "success");
-      setTimeout(() => {
-        document.querySelector(".card").style.animation = "fadeUp .4s reverse forwards";
-      }, 900);
+    if(res.ok){
+      showToast(t("success",res.user.name),"success");
+      setTimeout(()=>goToDashboard(),900);
     } else {
-      showToast(t("error_wrong"), "error");
+      showToast(t("error_wrong"),"error");
       shakeCard();
     }
   }
 
-  // Enter key support
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") handleLogin();
-  });
+  function goToDashboard(){
+    const lp=document.getElementById("login-page");
+    const dp=document.getElementById("dashboard-page");
+    lp.classList.add("page-out");
+    setTimeout(()=>{
+      lp.style.display="none";
+      dp.style.display="flex";
+      dp.classList.add("page-in");
+    },380);
+  }
 
-  function shakeCard() {
-    const card = document.querySelector(".card");
-    card.style.animation = "none";
-    card.style.transition = "transform .08s";
-    const seq = [6, -6, 5, -5, 3, 0];
-    let i = 0;
-    const next = () => {
-      if (i >= seq.length) { card.style.transform = ""; return; }
-      card.style.transform = `translateX(${seq[i++]}px)`;
-      setTimeout(next, 70);
-    };
+  function logout(){
+    const dp=document.getElementById("dashboard-page");
+    const lp=document.getElementById("login-page");
+    dp.classList.add("page-out");
+    setTimeout(()=>{
+      dp.style.display="none";
+      dp.classList.remove("page-out","page-in");
+      lp.style.display="flex";
+      lp.classList.remove("page-out");
+      document.getElementById("login-input").value="";
+      document.getElementById("pw-input").value="";
+      document.getElementById("login-card").style.animation="fadeUp .45s cubic-bezier(.22,1,.36,1) both";
+    },380);
+  }
+
+  document.addEventListener("keydown",e=>{ if(e.key==="Enter") handleLogin(); });
+
+  function shakeCard(){
+    const card=document.getElementById("login-card");
+    card.style.animation="none";
+    const seq=[6,-6,5,-5,3,0]; let i=0;
+    const next=()=>{ if(i>=seq.length){ card.style.transform=""; return; }
+      card.style.transform=`translateX(${seq[i++]}px)`; setTimeout(next,70); };
     next();
   }
 
-  /* ── Toast ── */
-  let toastTimer;
-  function showToast(msg, type = "") {
-    clearTimeout(toastTimer);
-    const el = document.getElementById("toast");
-    const ic = document.getElementById("toast-icon");
-    const ms = document.getElementById("toast-msg");
-    el.className = "toast";
-    ic.textContent = type === "success" ? "✓" : type === "error" ? "✕" : "ℹ";
-    ms.textContent = msg;
-    if (type) el.classList.add(type);
-    void el.offsetWidth;
-    el.classList.add("show");
-    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  /* ── MODULES ── */
+  function selectModule(btn, idx){
+    document.querySelectorAll(".mod-tab").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const lessons=MODULES[idx]||MODULES[0];
+    const grid=document.getElementById("lessons-grid");
+    grid.innerHTML="";
+    lessons.forEach((l,i)=>{
+      if(i===lessons.length-1){
+        const d=document.createElement("div");
+        d.className="lesson-exam";
+        d.innerHTML=`<button class="exam-btn" onclick="showToast('Imtihon boshlanmoqda 🎯','')">▶ ${l}</button>
+                     <button class="exam-btn" style="background:var(--cyan)" onclick="showToast('Davom ettirilmoqda...','')">Продолжить</button>`;
+        grid.appendChild(d);
+      } else {
+        const d=document.createElement("div");
+        d.className="lesson-item";
+        d.innerHTML=`<span class="check">✔</span> ${l}`;
+        grid.appendChild(d);
+      }
+    });
   }
 
-  /* ── QR Modal ── */
-  function openQR() {
-    document.getElementById("qr-modal").classList.add("open");
+  /* ── DAYS ── */
+  function addDay(btn){
+    btn.textContent="✔";
+    btn.style.borderColor="var(--green)";
+    btn.style.color="var(--green)";
+    btn.style.background="rgba(23,166,90,.08)";
+    btn.style.borderStyle="solid";
+    setTimeout(()=>{ btn.textContent="+"; btn.style.cssText=""; },2000);
+    showToast("Dars qo'shildi! 📅","success");
   }
-  function closeQR(e) {
-    if (e.target === document.getElementById("qr-modal"))
-      document.getElementById("qr-modal").classList.remove("open");
+
+  /* ── SIDEBAR active ── */
+  document.querySelectorAll(".sidebar-item").forEach(item=>{
+    item.addEventListener("click",function(e){
+      e.preventDefault();
+      document.querySelectorAll(".sidebar-item").forEach(i=>i.classList.remove("active"));
+      this.classList.add("active");
+    });
+  });
+
+  /* ── TOAST ── */
+  let toastTimer;
+  function showToast(msg,type=""){
+    clearTimeout(toastTimer);
+    const el=document.getElementById("toast");
+    document.getElementById("toast-icon").textContent=type==="success"?"✓":type==="error"?"✕":"ℹ";
+    document.getElementById("toast-msg").textContent=msg;
+    el.className="toast"+(type?" "+type:"");
+    void el.offsetWidth;
+    el.classList.add("show");
+    toastTimer=setTimeout(()=>el.classList.remove("show"),3200);
   }
-  function closeQRBtn() {
-    document.getElementById("qr-modal").classList.remove("open");
-  }
+
+  /* ── QR ── */
+  function openQR(){ document.getElementById("qr-modal").classList.add("open"); }
+  function closeQR(e){ if(e.target===document.getElementById("qr-modal")) document.getElementById("qr-modal").classList.remove("open"); }
+  function closeQRBtn(){ document.getElementById("qr-modal").classList.remove("open"); }
 
   applyLang();
 </script>
-</body>
-</html>
-    <h1 id="title">DOM- Document Object Module</h1>
-
-    <script src="./app.js"></script>
 </body>
 </html>
